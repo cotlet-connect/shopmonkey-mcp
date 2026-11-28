@@ -105,6 +105,84 @@ python3 shopmonkey_agent.py tools     # list Cotlet.dev tools
 python3 shopmonkey_agent.py serve     # start the stdio MCP server (same as no argument)
 ```
 
+## What you can ask your AI to do in Shopmonkey
+
+These are real jobs Shopmonkey users asked about. Cotlet lets ChatGPT, Claude or any MCP client do them in your own signed-in Shopmonkey account.
+
+### Orders and estimates
+
+#### Can ChatGPT or Claude find repair orders in Shopmonkey that are finished but not invoiced?
+
+Yes. With Cotlet, your agent reads the repair orders in your signed-in Shopmonkey account and lists those with finished work that are not invoiced or paid, by technician and age. It tells you the next status for each. Nothing changes until you say yes.
+
+Ask your agent: "Which Shopmonkey repair orders have the work finished but are not invoiced or paid? List them by technician and age and give the next status."
+
+As an API endpoint: Yes. Do the check once with your agent in Cotlet and save it as an endpoint, then call it every morning from n8n, Make or Zapier.
+
+#### Can ChatGPT or Claude chase the estimates with no answer in Shopmonkey?
+
+Yes. With Cotlet, your agent reads the All Estimates Report in your signed-in Shopmonkey account, lists estimates sent more than 2 days ago and not approved, and drafts a follow-up text for each customer. Nothing is sent until you say yes.
+
+Ask your agent: "Which Shopmonkey estimates were sent more than 2 days ago and not approved? Draft a follow-up text to each customer. Send after my OK."
+
+As an API endpoint: Yes. Save the unapproved estimate list as an endpoint in Cotlet and call it every morning from n8n, Make or Zapier.
+
+#### Can ChatGPT or Claude check the labor rate for my heavy duty fleet in Shopmonkey?
+
+Yes. With Cotlet, your agent opens the open estimates for fleet vehicles in your signed-in Shopmonkey account and lists the labor lines still on the normal rate instead of the heavy duty rate. Changing a line waits until you say yes.
+
+Ask your agent: "Find open Shopmonkey estimates for fleet vehicles where the labor line still has the normal rate instead of the heavy duty rate. List the lines to correct."
+
+### Parts and purchase orders
+
+#### Can ChatGPT or Claude stop me typing parts twice in Shopmonkey by preparing purchase orders from an estimate?
+
+Yes. With Cotlet, your agent reads the parts on an approved estimate in your signed-in Shopmonkey account and prepares a purchase order for each vendor. Nothing is sent until you say yes.
+
+Ask your agent: "Take the parts from this approved Shopmonkey estimate and prepare a purchase order for each vendor. Show them before I send."
+
+### QuickBooks and money checks
+
+#### Can ChatGPT or Claude check that Shopmonkey invoices and payouts reached QuickBooks correctly?
+
+Partly. Shopmonkey sends invoices to QuickBooks on its own. With Cotlet, your agent reads last month's invoices and payouts in Shopmonkey, checks them against QuickBooks signed in in the same Cloud Browser and flags double invoices, double payments and discounts that did not transfer.
+
+Ask your agent: "List last month's Shopmonkey invoices and payouts with their QuickBooks status. Flag double invoices, double payments and discounts that did not transfer."
+
+As an API endpoint: Yes. Save the check as an endpoint in Cotlet and call it on the first of each month from n8n, Make or Zapier.
+
+#### Can ChatGPT or Claude find invoice items in Shopmonkey where sales tax was not collected?
+
+Yes. With Cotlet, your agent reads the Sales Summary Report and the invoices in your signed-in Shopmonkey account and lists items from the last 30 days with no sales tax charged, with invoice, item and amount.
+
+Ask your agent: "In the last 30 days, which Shopmonkey invoices have an item with no sales tax charged? List the invoice, item and amount."
+
+As an API endpoint: Yes. Save the check as an endpoint in Cotlet and call it every week from n8n, Make or Zapier.
+
+#### Can ChatGPT or Claude compare card totals against invoices in Shopmonkey?
+
+Yes. With Cotlet, your agent reads this week's card payments in the Transactions Report in your signed-in Shopmonkey account and compares them with the invoices marked paid. It lists where the amounts differ, for example after a cash discount.
+
+Ask your agent: "Compare this week's Shopmonkey card payments with the invoices marked paid and list the ones where the amounts differ."
+
+As an API endpoint: Yes. Save the comparison as an endpoint in Cotlet and call it every Monday from n8n, Make or Zapier.
+
+### Your data and the books
+
+#### Can ChatGPT or Claude put my Shopmonkey data in a sheet without an API quota?
+
+Yes. Shopmonkey's API needs a key an admin creates and has rate limits it gives only on request. With Cotlet, your agent reads the customers and vehicles in your signed-in account and gives you a sheet with the last visit date, with no key.
+
+Ask your agent: "Put all my Shopmonkey customers with their vehicles and last visit date in a sheet."
+
+As an API endpoint: Yes. Save the customer read as an endpoint in Cotlet that returns JSON, and call it from n8n, Make or a script to fill your sheet.
+
+#### Can ChatGPT or Claude pull the Shopmonkey numbers I need to buy or value a shop?
+
+Yes. With Cotlet, your agent reads the Sales Summary Report and the accounting reports in your signed-in Shopmonkey account and puts sales and profit and loss for the last 3 months side by side by month, with the invoice count.
+
+Ask your agent: "Put the Shopmonkey sales summary and the profit and loss for the last 3 months side by side by month, with the invoice count."
+
 ## Questions from Shopmonkey users
 
 **Does Shopmonkey have an API?**
